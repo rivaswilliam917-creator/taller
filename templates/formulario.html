@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gestión de Encuestas</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light">
+    <nav class="navbar navbar-dark bg-dark mb-4">
+      <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1"
+          >Módulo de Captura de Información</span
+        >
+        <a href="/dashboard" class="btn btn-outline-light btn-sm"
+          >Ver Dashboard Estadístico</a
+        >
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <div class="row">
+        <div class="col-md-7 card p-4 shadow-sm">
+          <h2 class="mb-4 text-primary">Captura de Encuesta</h2>
+          <form action="/guardar_encuesta" method="POST">
+            <div class="mb-3">
+              <label class="form-label">Nombre Completo del Encuestado</label>
+              <input
+                type="text"
+                name="nombre"
+                class="form-control"
+                required
+                placeholder="Sin pedir cédula ni datos sensibles"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Fecha de Nacimiento</label>
+              <input
+                type="date"
+                name="fecha_nacimiento"
+                class="form-control"
+                required
+              />
+            </div>
+
+            <div class="row">
+              <div class="col mb-3">
+                <label class="form-label">Ciudad de Nacimiento</label>
+                <select name="ciudad_nacimiento" class="form-select" required>
+                  {% for ciudad in ciudades %}
+                  <option value="{{ ciudad.id_ciudad }}">
+                    {{ ciudad.nombre }}
+                  </option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="col mb-3">
+                <label class="form-label">Ciudad de Residencia</label>
+                <select name="ciudad_residencia" class="form-select" required>
+                  {% for ciudad in ciudades %}
+                  <option value="{{ ciudad.id_ciudad }}">
+                    {{ ciudad.nombre }}
+                  </option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Nivel de Escolaridad</label>
+              <select name="escolaridad" class="form-select" required>
+                {% for esc in escolaridades %}
+                <option value="{{ esc.id_escolaridad }}">
+                  {{ esc.descripcion }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <hr />
+            <h5 class="text-secondary">Control de Campo (Trazabilidad)</h5>
+
+            <div class="row">
+              <div class="col mb-3">
+                <label class="form-label">Encuestador Responsable</label>
+                <select name="encuestador" class="form-select" required>
+                  {% for e in encuestadores %}
+                  <option value="{{ e.id_usuario }}">{{ e.nombre }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="col mb-3">
+                <label class="form-label">Jornada Laboral</label>
+                <select name="jornada" class="form-select" required>
+                  <option value="AM">Mañana (AM)</option>
+                  <option value="PM">Tarde (PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 mt-3">
+              Guardar Registro
+            </button>
+          </form>
+        </div>
+
+        <div class="col-md-5">
+          <div class="card p-4 shadow-sm bg-white mb-4 text-center">
+            <h4>Encuestas Consolidadas</h4>
+            <h1 class="display-3 text-success font-weight-bold">{{ total }}</h1>
+            <p class="text-muted">Mínimo requerido: 20 registros ficticios</p>
+          </div>
+
+          <div class="card p-4 shadow-sm bg-white">
+            <h5>Módulo de Exportación</h5>
+            <p class="small text-muted">
+              Descarga la información limpia para las firmas externas de
+              análisis poblacional.
+            </p>
+            <a href="/exportar/csv" class="btn btn-outline-primary w-100 mb-2"
+              >Exportar a CSV (.csv)</a
+            >
+            <a href="/exportar/excel" class="btn btn-outline-success w-100"
+              >Exportar a Excel (.xlsx)</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
